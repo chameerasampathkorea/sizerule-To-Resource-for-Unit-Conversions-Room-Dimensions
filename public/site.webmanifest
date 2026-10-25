@@ -1,0 +1,23 @@
+{
+  "name": "SizeRule - Unit Converters & Room Dimension Guides",
+  "short_name": "SizeRule",
+  "description": "Free unit converters, standard room dimension guides, and 2D space planning calculators.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9ECCC",
+  "theme_color": "#D95D39",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

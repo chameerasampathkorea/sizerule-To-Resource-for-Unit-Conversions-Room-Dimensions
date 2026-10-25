@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <pattern id="diagGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+    <linearGradient id="kingG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="queenG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <linearGradient id="fullG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="twinG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="800" height="500" rx="16" fill="url(#diagGrid)" />
+
+  <!-- Diagram Header -->
+  <g transform="translate(35, 35)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">
+      Standard Mattress Dimensions &amp; Room Scale Comparison
+    </text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">
+      Industry architectural footprints for King, Queen, Full, and Twin beds with minimum recommended room sizes
+    </text>
+  </g>
+
+  <!-- Baseline Room Floor Wall Line -->
+  <line x1="35" y1="105" x2="765" y2="105" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="765" y="100" text-anchor="end" font-family="monospace" font-size="11" font-weight="600" fill="#94A3B8">HEADBOARD WALL LINE</text>
+
+  <!-- 1. KING BED (76" x 80" / 193 x 203 cm) -->
+  <g transform="translate(45, 115)">
+    <rect x="0" y="0" width="160" height="175" rx="6" fill="url(#kingG)" stroke="#1E40AF" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="12" y="10" width="60" height="35" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="88" y="10" width="60" height="35" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Label -->
+    <text x="80" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">KING</text>
+    <text x="80" y="115" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#DBEAFE">76″ × 80″</text>
+    <text x="80" y="132" text-anchor="middle" font-family="monospace" font-size="11" font-weight="500" fill="#BFDBFE">193 × 203 cm</text>
+    <!-- Room Requirement Tag -->
+    <rect x="0" y="190" width="160" height="48" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="80" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1D4ED8">Min. Room Size</text>
+    <text x="80" y="226" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#1E3A8A">12 × 12 ft (144 sq ft)</text>
+  </g>
+
+  <!-- 2. QUEEN BED (60" x 80" / 152 x 203 cm) -->
+  <g transform="translate(235, 115)">
+    <rect x="0" y="0" width="140" height="175" rx="6" fill="url(#queenG)" stroke="#5B21B6" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="10" y="10" width="52" height="35" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="78" y="10" width="52" height="35" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Label -->
+    <text x="70" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">QUEEN</text>
+    <text x="70" y="115" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#EDE9FE">60″ × 80″</text>
+    <text x="70" y="132" text-anchor="middle" font-family="monospace" font-size="11" font-weight="500" fill="#DDD6FE">152 × 203 cm</text>
+    <!-- Room Requirement Tag -->
+    <rect x="0" y="190" width="140" height="48" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1" />
+    <text x="70" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#6D28D9">Min. Room Size</text>
+    <text x="70" y="226" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#4C1D95">10 × 10 ft (100 sq ft)</text>
+  </g>
+
+  <!-- 3. FULL / DOUBLE BED (54" x 75" / 137 x 191 cm) -->
+  <g transform="translate(415, 115)">
+    <rect x="0" y="0" width="125" height="165" rx="6" fill="url(#fullG)" stroke="#065F46" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="8" y="10" width="48" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="69" y="10" width="48" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Label -->
+    <text x="62" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">FULL / DOUBLE</text>
+    <text x="62" y="110" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#D1FAE5">54″ × 75″</text>
+    <text x="62" y="127" text-anchor="middle" font-family="monospace" font-size="11" font-weight="500" fill="#A7F3D0">137 × 191 cm</text>
+    <!-- Room Requirement Tag -->
+    <rect x="0" y="190" width="125" height="48" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+    <text x="62" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#047857">Min. Room Size</text>
+    <text x="62" y="226" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#064E3B">9 × 10 ft (90 sq ft)</text>
+  </g>
+
+  <!-- 4. TWIN BED (38" x 75" / 97 x 191 cm) -->
+  <g transform="translate(585, 115)">
+    <rect x="0" y="0" width="95" height="165" rx="6" fill="url(#twinG)" stroke="#92400E" stroke-width="1.5" />
+    <!-- Pillow -->
+    <rect x="18" y="10" width="59" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Label -->
+    <text x="47" y="90" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">TWIN</text>
+    <text x="47" y="110" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#FEF3C7">38″ × 75″</text>
+    <text x="47" y="127" text-anchor="middle" font-family="monospace" font-size="11" font-weight="500" fill="#FDE68A">97 × 191 cm</text>
+    <!-- Room Requirement Tag -->
+    <rect x="0" y="190" width="95" height="48" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+    <text x="47" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#B45309">Min. Room</text>
+    <text x="47" y="226" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#78350F">7 × 10 ft</text>
+  </g>
+
+  <!-- Clearance Rule Bottom Banner -->
+  <g transform="translate(45, 395)">
+    <rect x="0" y="0" width="710" height="70" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+    <text x="24" y="28" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0F172A">
+      🚶 Architectural Walking Clearance Rule:
+    </text>
+    <text x="24" y="48" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="#64748B">
+      Allow at least 24–30 inches (61–76 cm) on each side of the bed for walking paths, and 36 inches (91 cm) in front of closets and dressers.
+    </text>
+  </g>
+</svg>

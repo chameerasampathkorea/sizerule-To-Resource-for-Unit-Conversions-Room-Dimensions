@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <pattern id="dGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+    <linearGradient id="tableG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="800" height="500" rx="16" fill="url(#dGrid)" />
+
+  <!-- Header -->
+  <g transform="translate(35, 35)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">
+      Dining Table Perimeter &amp; Chair Pull-Out Clearance Guide
+    </text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">
+      Recommended 36-inch to 42-inch traffic and chair pushback clearances for comfortable dining
+    </text>
+  </g>
+
+  <!-- Dining Room Perimeter Walls -->
+  <rect x="60" y="90" width="680" height="350" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+  <text x="75" y="112" font-family="system-ui" font-size="11" font-weight="700" fill="#64748B">DINING ROOM WALL</text>
+
+  <!-- 36" Clearance Zone (Dashed Green/Blue Zone) -->
+  <rect x="180" y="140" width="440" height="250" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 4" />
+
+  <!-- Center Dining Table (e.g. 36" x 72" Rectangular 6-Seater Table) -->
+  <g transform="translate(270, 195)">
+    <!-- Table Surface -->
+    <rect x="0" y="0" width="260" height="140" rx="10" fill="url(#tableG)" stroke="#B45309" stroke-width="2" />
+
+    <!-- Table Details -->
+    <text x="130" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">
+      DINING TABLE (6 SEATER)
+    </text>
+    <text x="130" y="85" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#FEF3C7">
+      36″ × 72″ (91 × 183 cm)
+    </text>
+
+    <!-- Center Line Mark -->
+    <line x1="30" y1="70" x2="230" y2="70" stroke="#FFFFFF" stroke-opacity="0.3" stroke-dasharray="4 4" />
+  </g>
+
+  <!-- Dining Chairs (Top 3) -->
+  <g transform="translate(290, 155)">
+    <rect x="0" y="0" width="45" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="85" y="0" width="45" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="170" y="0" width="45" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+  </g>
+
+  <!-- Dining Chairs (Bottom 3) -->
+  <g transform="translate(290, 340)">
+    <rect x="0" y="0" width="45" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="85" y="0" width="45" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="170" y="0" width="45" height="35" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+  </g>
+
+  <!-- Dining Chairs (Left & Right Optional End Chairs) -->
+  <rect x="230" y="245" width="35" height="40" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="535" y="245" width="35" height="40" rx="4" fill="#334155" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Clearance Arrow 1: Table Edge to Wall (Top) -->
+  <g transform="translate(400, 90)">
+    <line x1="0" y1="5" x2="0" y2="100" stroke="#059669" stroke-width="2" />
+    <polygon points="-4,9 0,3 4,9" fill="#059669" />
+    <polygon points="-4,96 0,102 4,96" fill="#059669" />
+    <rect x="10" y="42" width="165" height="24" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+    <text x="18" y="58" font-family="monospace" font-size="12" font-weight="700" fill="#065F46">
+      36″ (91 cm) MINIMUM
+    </text>
+  </g>
+
+  <!-- Clearance Arrow 2: Chair Pushback to Walkway (Left) -->
+  <g transform="translate(60, 265)">
+    <line x1="5" y1="0" x2="165" y2="0" stroke="#2563EB" stroke-width="2" />
+    <polygon points="9,-4 3,0 9,4" fill="#2563EB" />
+    <polygon points="161,-4 167,0 161,4" fill="#2563EB" />
+    <text x="85" y="-10" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1D4ED8">
+      42″–48″ Ideal Traffic Path
+    </text>
+  </g>
+
+  <!-- Bottom Legend -->
+  <g transform="translate(60, 450)">
+    <text x="0" y="0" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+      💡 Design Rule:
+    </text>
+    <text x="90" y="0" font-family="system-ui, sans-serif" font-size="12" font-weight="500" fill="#475569">
+      36 inches allows pulling chair out comfortably. 42–48 inches allows walking behind seated diners.
+    </text>
+  </g>
+</svg>

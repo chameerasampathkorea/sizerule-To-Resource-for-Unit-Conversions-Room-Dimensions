@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <pattern id="tvGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+    <linearGradient id="tvScreenG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="800" height="500" rx="16" fill="url(#tvGrid)" />
+
+  <!-- Header -->
+  <g transform="translate(35, 35)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">
+      Bedroom TV Size vs. Viewing Distance (SMPTE 30° Standards)
+    </text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">
+      Recommended TV screen size and comfortable 42-inch mounting line from seated eye-level
+    </text>
+  </g>
+
+  <!-- Bed / Seated Head View (Right Side) -->
+  <g transform="translate(620, 140)">
+    <!-- Headboard & Pillows -->
+    <rect x="90" y="0" width="16" height="180" rx="4" fill="#334155" />
+    <rect x="40" y="20" width="50" height="140" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+
+    <!-- Person head silhouette -->
+    <circle cx="50" cy="90" r="16" fill="#64748B" />
+    <!-- Eye sight point -->
+    <circle cx="34" cy="90" r="3" fill="#38BDF8" />
+
+    <!-- Eye level label -->
+    <text x="50" y="195" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#0F172A">
+      Seated Eye Level
+    </text>
+    <text x="50" y="210" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#64748B">
+      40″–42″ (105 cm)
+    </text>
+  </g>
+
+  <!-- TV on Wall (Left Side) -->
+  <g transform="translate(80, 130)">
+    <!-- Wall Line -->
+    <line x1="-20" y1="-20" x2="-20" y2="230" stroke="#94A3B8" stroke-width="3" />
+
+    <!-- TV Frame (55" representative) -->
+    <rect x="0" y="10" width="18" height="160" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+    <!-- Screen Face -->
+    <line x1="18" y1="20" x2="18" y2="160" stroke="#60A5FA" stroke-width="4" />
+
+    <text x="25" y="-5" font-family="system-ui" font-size="14" font-weight="800" fill="#0F172A">
+      Wall-Mounted TV
+    </text>
+    <text x="25" y="12" font-family="monospace" font-size="11" font-weight="600" fill="#2563EB">
+      Center ~42″–48″
+    </text>
+
+    <!-- TV Center Cross -->
+    <circle cx="18" cy="90" r="4" fill="#EF4444" />
+  </g>
+
+  <!-- Viewing Cone / Sight Lines (Field of View Angle) -->
+  <g stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8">
+    <line x1="98" y1="140" x2="654" y2="230" />
+    <line x1="98" y1="290" x2="654" y2="230" />
+    <!-- Sight Line Direct -->
+    <line x1="98" y1="220" x2="654" y2="230" stroke="#EF4444" stroke-dasharray="none" stroke-width="2" opacity="0.6" />
+  </g>
+
+  <!-- Distance Arrow in Center -->
+  <g transform="translate(100, 310)">
+    <line x1="0" y1="0" x2="550" y2="0" stroke="#0F172A" stroke-width="2" />
+    <polygon points="6,-4 0,0 6,4" fill="#0F172A" />
+    <polygon points="544,-4 550,0 544,4" fill="#0F172A" />
+    <text x="275" y="-10" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0F172A">
+      Viewing Distance (D)
+    </text>
+    <text x="275" y="18" text-anchor="middle" font-family="monospace" font-size="12" font-weight="600" fill="#64748B">
+      Recommended TV Size = Distance (in inches) × 0.625
+    </text>
+  </g>
+
+  <!-- Quick Reference Matrix Table -->
+  <g transform="translate(60, 370)">
+    <rect x="0" y="0" width="680" height="90" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+
+    <!-- Col 1 -->
+    <g transform="translate(30, 20)">
+      <text x="0" y="0" font-family="monospace" font-size="12" font-weight="700" fill="#2563EB">5 – 6 ft (1.5–1.8m)</text>
+      <text x="0" y="24" font-family="system-ui" font-size="16" font-weight="800" fill="#0F172A">32″ – 40″ TV</text>
+      <text x="0" y="44" font-family="system-ui" font-size="11" font-weight="500" fill="#64748B">Small bedroom / den</text>
+    </g>
+
+    <!-- Col 2 -->
+    <g transform="translate(200, 20)">
+      <text x="0" y="0" font-family="monospace" font-size="12" font-weight="700" fill="#2563EB">7 – 8 ft (2.1–2.4m)</text>
+      <text x="0" y="24" font-family="system-ui" font-size="16" font-weight="800" fill="#0F172A">43″ – 50″ TV</text>
+      <text x="0" y="44" font-family="system-ui" font-size="11" font-weight="500" fill="#64748B">Standard 10×12 ft room</text>
+    </g>
+
+    <!-- Col 3 -->
+    <g transform="translate(370, 20)">
+      <text x="0" y="0" font-family="monospace" font-size="12" font-weight="700" fill="#2563EB">9 – 10 ft (2.7–3.0m)</text>
+      <text x="0" y="24" font-family="system-ui" font-size="16" font-weight="800" fill="#0F172A">55″ – 65″ TV</text>
+      <text x="0" y="44" font-family="system-ui" font-size="11" font-weight="500" fill="#64748B">Master bedroom 12×14+</text>
+    </g>
+
+    <!-- Col 4 -->
+    <g transform="translate(540, 20)">
+      <text x="0" y="0" font-family="monospace" font-size="12" font-weight="700" fill="#2563EB">11+ ft (3.4m+)</text>
+      <text x="0" y="24" font-family="system-ui" font-size="16" font-weight="800" fill="#0F172A">70″ – 75″+ TV</text>
+      <text x="0" y="44" font-family="system-ui" font-size="11" font-weight="500" fill="#64748B">Large suites</text>
+    </g>
+  </g>
+</svg>

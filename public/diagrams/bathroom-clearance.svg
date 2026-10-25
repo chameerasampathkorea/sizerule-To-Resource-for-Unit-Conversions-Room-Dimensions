@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <pattern id="bathGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="800" height="500" rx="16" fill="url(#bathGrid)" />
+
+  <!-- Header -->
+  <g transform="translate(35, 35)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">
+      Bathroom Minimum Clearances &amp; Fixture Spacing (NKBA &amp; IRC Code)
+    </text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">
+      Standard building code clearance standards for toilets, sinks, and walk-in showers
+    </text>
+  </g>
+
+  <!-- Back Wall Line -->
+  <line x1="35" y1="95" x2="765" y2="95" stroke="#94A3B8" stroke-width="2.5" />
+
+  <!-- 1. TOILET CLEARANCES -->
+  <g transform="translate(50, 115)">
+    <!-- Fixture Card Background -->
+    <rect x="0" y="0" width="210" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+
+    <!-- Toilet Silhouette Top-down -->
+    <!-- Tank -->
+    <rect x="70" y="20" width="70" height="28" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+    <!-- Bowl -->
+    <ellipse cx="105" cy="80" rx="28" ry="36" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+    <ellipse cx="105" cy="80" rx="18" ry="24" fill="#E0F2FE" />
+
+    <!-- Center Line -->
+    <line x1="105" y1="10" x2="105" y2="230" stroke="#0284C7" stroke-width="1.2" stroke-dasharray="4 3" />
+
+    <!-- Side Clearance Indicator (15" Min Center to Wall) -->
+    <line x1="15" y1="50" x2="105" y2="50" stroke="#EF4444" stroke-width="1.5" />
+    <polygon points="15,47 9,50 15,53" fill="#EF4444" />
+    <polygon points="105,47 111,50 105,53" fill="#EF4444" />
+    <text x="60" y="44" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#EF4444">15″ (38cm)</text>
+
+    <!-- Front Clearance Indicator (21" Min Front Space) -->
+    <line x1="105" y1="120" x2="105" y2="200" stroke="#16A34A" stroke-width="1.5" />
+    <polygon points="102,120 105,114 108,120" fill="#16A34A" />
+    <polygon points="102,200 105,206 108,200" fill="#16A34A" />
+    <text x="145" y="165" font-family="monospace" font-size="11" font-weight="700" fill="#16A34A">21″–30″</text>
+    <text x="145" y="178" font-family="system-ui" font-size="10" font-weight="500" fill="#64748B">Front Walk</text>
+
+    <text x="105" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">
+      Toilet Clearance
+    </text>
+  </g>
+
+  <!-- 2. VANITY / SINK CLEARANCES -->
+  <g transform="translate(290, 115)">
+    <rect x="0" y="0" width="220" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+
+    <!-- Vanity Counter Top-down -->
+    <rect x="30" y="20" width="160" height="90" rx="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+    <!-- Oval Basin -->
+    <ellipse cx="110" cy="65" rx="36" ry="24" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5" />
+    <circle cx="110" cy="65" r="4" fill="#14B8A6" />
+    <!-- Faucet -->
+    <rect x="107" y="32" width="6" height="14" rx="2" fill="#94A3B8" />
+
+    <!-- Width Indicator: 30" Standard -->
+    <line x1="30" y1="125" x2="190" y2="125" stroke="#0D9488" stroke-width="1.5" />
+    <polygon points="30,122 24,125 30,128" fill="#0D9488" />
+    <polygon points="190,122 196,125 190,128" fill="#0D9488" />
+    <text x="110" y="142" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0D9488">30″–36″ (76–91 cm)</text>
+
+    <!-- Front Standing Clearance -->
+    <line x1="110" y1="155" x2="110" y2="205" stroke="#16A34A" stroke-width="1.5" />
+    <polygon points="107,155 110,149 113,155" fill="#16A34A" />
+    <polygon points="107,205 110,211 113,205" fill="#16A34A" />
+    <text x="150" y="185" font-family="monospace" font-size="11" font-weight="700" fill="#16A34A">21″ (53cm)</text>
+
+    <text x="110" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">
+      Sink &amp; Vanity Space
+    </text>
+  </g>
+
+  <!-- 3. SHOWER ENCLOSURE CLEARANCES -->
+  <g transform="translate(540, 115)">
+    <rect x="0" y="0" width="210" height="260" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+
+    <!-- Shower Pan (36" x 36") -->
+    <rect x="35" y="20" width="140" height="140" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+    <!-- Drain -->
+    <circle cx="105" cy="90" r="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+    <circle cx="105" cy="90" r="3" fill="#3B82F6" />
+
+    <!-- Shower Width & Depth Markers -->
+    <text x="105" y="80" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1D4ED8">36″ × 36″</text>
+    <text x="105" y="125" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600" fill="#3B82F6">Code Minimum</text>
+
+    <!-- Shower Door Swing Clearance -->
+    <line x1="105" y1="168" x2="105" y2="210" stroke="#16A34A" stroke-width="1.5" />
+    <polygon points="102,168 105,162 108,168" fill="#16A34A" />
+    <polygon points="102,210 105,216 108,210" fill="#16A34A" />
+    <text x="145" y="195" font-family="monospace" font-size="11" font-weight="700" fill="#16A34A">24″ Min</text>
+
+    <text x="105" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A">
+      Walk-in Shower
+    </text>
+  </g>
+
+  <!-- Bottom Key Notes -->
+  <g transform="translate(50, 400)">
+    <rect x="0" y="0" width="700" height="65" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="20" y="25" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F172A">
+      📋 Key Architectural Standards:
+    </text>
+    <text x="20" y="45" font-family="system-ui, sans-serif" font-size="11" font-weight="500" fill="#475569">
+      • Toilet: 15″ (38cm) centerline to sidewall minimum (18″ recommended). 21″ front clear space minimum.
+      • Shower: 900 sq inches (30×30″) absolute IRC code minimum, but 36×36″ is strongly recommended.
+    </text>
+  </g>
+</svg>
