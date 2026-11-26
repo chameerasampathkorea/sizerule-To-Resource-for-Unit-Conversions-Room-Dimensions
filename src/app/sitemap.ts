@@ -17,7 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url,
       lastModified: now,
       changeFrequency: page.schemaType === "WebApplication" ? "monthly" : "weekly",
-      priority: page.category === "" || page.category === "es" ? 1.0 : 0.8,
+      priority:
+        ["", "es", "pt", "de"].includes(page.category)
+          ? 1.0
+          : ["converter", "dimensions", "calculator"].includes(page.slug)
+          ? 0.9
+          : 0.8,
     };
   });
 }

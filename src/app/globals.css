@@ -66,3 +66,9 @@ details summary {
 details summary::-webkit-details-marker {
   display: none;
 }
+
+/* Header: hide desktop dropdowns right after a menu link is clicked (see Header.tsx) */
+.nav-dropdowns-suppressed .group > div {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

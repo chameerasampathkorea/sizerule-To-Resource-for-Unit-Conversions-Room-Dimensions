@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SizeRule – Unit Converters & Room Dimension Guides
 
-## Getting Started
+Source code for **[sizerule.com](https://sizerule.com)**: free unit converters (inches ↔ feet, cm ↔ feet/inches, meters ↔ feet, mm ↔ inches), standard room dimension guides, home-improvement calculators (tile, paint, room square footage) and a 2D room layout planner. Available in English, Spanish, Portuguese and German.
 
-First, run the development server:
+Built with Next.js (App Router) as a fully static export, hosted on Hostinger.
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build      # static site in out/
+npm run seo-check  # on-page SEO gate for every page in out/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run build` also runs `scripts/fix-export-segments.mjs`, which works around a Next.js static-export bug on Windows (it is a no-op on Linux/macOS).
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `npm ci` and `npm run build`
+2. `scripts/seo-check.mjs` – the deploy stops if any page has a missing/duplicate title, a meta description over 160 characters, a wrong canonical, a wrong `<html lang>`, not exactly one `<h1>`, an image without alt text, invalid JSON-LD, broken hreflang or a sitemap mismatch
+3. Upload of `out/` to Hostinger over FTP
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### One-time setup
 
-## Deploy on Vercel
+In GitHub → **Settings → Secrets and variables → Actions → New repository secret**, add:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Secret | Value |
+|---|---|
+| `FTP_SERVER` | Hostinger FTP host (hPanel → Files → FTP Accounts) |
+| `FTP_USERNAME` | FTP username |
+| `FTP_PASSWORD` | FTP password |
+| `FTP_SERVER_DIR` | *(optional)* target folder, default `public_html/` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Until these exist, the workflow still builds and runs the SEO check, and skips the upload.
+
+The workflow never uploads or deletes `.htaccess`. Security headers to add to the server's `.htaccess` by hand are in [`deploy/htaccess-security-headers.txt`](deploy/htaccess-security-headers.txt).
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `src/app/(en)/` | English pages (route group – URLs have no prefix) |
+| `src/app/es/`, `pt/`, `de/` | Translated pages, each with its own root layout so `<html lang>` is correct |
+| `src/data/pagesData.ts` | Titles, descriptions, FAQs, breadcrumbs and hreflang for every page |
+| `src/components/JsonLd.tsx` | Structured data (Organization, WebSite, WebApplication, Article, FAQPage, BreadcrumbList) |
+| `src/app/sitemap.ts`, `robots.ts` | `sitemap.xml` and `robots.txt` |
+| `public/llms.txt` | Site summary for AI search engines |
+
+## License
+
+[MIT](LICENSE)

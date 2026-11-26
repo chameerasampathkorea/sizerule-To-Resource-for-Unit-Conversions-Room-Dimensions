@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <pattern id="bedGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+    <linearGradient id="gKing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="gCalKing" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#3730A3" />
+    </linearGradient>
+    <linearGradient id="gQueen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#5B21B6" />
+    </linearGradient>
+    <linearGradient id="gFull" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="gTwin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="800" height="500" rx="16" fill="url(#bedGrid)" />
+
+  <!-- Header -->
+  <g transform="translate(35, 30)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">
+      King vs Queen &amp; Standard Mattress Size Comparison
+    </text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">
+      Architectural dimensions in inches, feet, and cm with minimum room footprints and circulation clearances
+    </text>
+  </g>
+
+  <!-- Headboard Wall Reference Line -->
+  <line x1="30" y1="88" x2="770" y2="88" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="770" y="82" text-anchor="end" font-family="monospace" font-size="10" font-weight="700" fill="#64748B">WALL / HEADBOARD LINE</text>
+
+  <!-- 1. KING (76" x 80" / 193 x 203 cm) -->
+  <g transform="translate(35, 100)">
+    <rect x="0" y="0" width="145" height="175" rx="8" fill="url(#gKing)" stroke="#1E40AF" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="10" y="10" width="55" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="80" y="10" width="55" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Labels -->
+    <text x="72" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">KING</text>
+    <text x="72" y="105" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#DBEAFE">76″ × 80″</text>
+    <text x="72" y="122" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#BFDBFE">6.33 × 6.67 ft</text>
+    <text x="72" y="137" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="#93C5FD">193 × 203 cm</text>
+    <text x="72" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">38″ per person</text>
+
+    <!-- Details Box -->
+    <rect x="0" y="185" width="145" height="68" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="72" y="203" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1D4ED8">Min. Room Size</text>
+    <text x="72" y="219" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1E3A8A">12 × 12 ft</text>
+    <text x="72" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="500" fill="#64748B">3.66 × 3.66 m (144 sq ft)</text>
+    <text x="72" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#2563EB">+16″ wider than Queen</text>
+  </g>
+
+  <!-- 2. CALIFORNIA KING (72" x 84" / 183 x 213 cm) -->
+  <g transform="translate(190, 100)">
+    <rect x="0" y="0" width="136" height="184" rx="8" fill="url(#gCalKing)" stroke="#3730A3" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="8" y="10" width="54" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="74" y="10" width="54" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Labels -->
+    <text x="68" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">CAL KING</text>
+    <text x="68" y="105" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#E0E7FF">72″ × 84″</text>
+    <text x="68" y="122" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#C7D2FE">6.0 × 7.0 ft</text>
+    <text x="68" y="137" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="#A5B4FC">183 × 213 cm</text>
+    <text x="68" y="165" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">36″ per person</text>
+
+    <!-- Details Box -->
+    <rect x="0" y="194" width="136" height="59" rx="8" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1" />
+    <text x="68" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#4338CA">Min. Room Size</text>
+    <text x="68" y="225" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#312E81">12 × 13 ft</text>
+    <text x="68" y="239" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#4F46E5">+4″ longer for tall sleepers</text>
+  </g>
+
+  <!-- 3. QUEEN (60" x 80" / 152 x 203 cm) -->
+  <g transform="translate(336, 100)">
+    <rect x="0" y="0" width="124" height="175" rx="8" fill="url(#gQueen)" stroke="#5B21B6" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="8" y="10" width="50" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="66" y="10" width="50" height="32" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Labels -->
+    <text x="62" y="85" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">QUEEN</text>
+    <text x="62" y="105" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#EDE9FE">60″ × 80″</text>
+    <text x="62" y="122" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#DDD6FE">5.0 × 6.67 ft</text>
+    <text x="62" y="137" text-anchor="middle" font-family="monospace" font-size="10" font-weight="500" fill="#C4B5FD">152 × 203 cm</text>
+    <text x="62" y="160" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">30″ per person</text>
+
+    <!-- Details Box -->
+    <rect x="0" y="185" width="124" height="68" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1" />
+    <text x="62" y="203" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#6D28D9">Min. Room Size</text>
+    <text x="62" y="219" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#4C1D95">10 × 10 ft</text>
+    <text x="62" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="500" fill="#64748B">3.05 × 3.05 m (100 sq ft)</text>
+    <text x="62" y="247" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#7C3AED">#1 Most Popular Size</text>
+  </g>
+
+  <!-- 4. FULL / DOUBLE (54" x 75" / 137 x 191 cm) -->
+  <g transform="translate(470, 100)">
+    <rect x="0" y="0" width="112" height="164" rx="8" fill="url(#gFull)" stroke="#047857" stroke-width="1.5" />
+    <!-- Pillows -->
+    <rect x="7" y="10" width="45" height="30" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <rect x="60" y="10" width="45" height="30" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Labels -->
+    <text x="56" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">FULL</text>
+    <text x="56" y="100" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#D1FAE5">54″ × 75″</text>
+    <text x="56" y="116" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="600" fill="#A7F3D0">4.5 × 6.25 ft</text>
+    <text x="56" y="130" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="500" fill="#6EE7B7">137 × 191 cm</text>
+    <text x="56" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">27″ per person</text>
+
+    <!-- Details Box -->
+    <rect x="0" y="174" width="112" height="79" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+    <text x="56" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#047857">Min. Room Size</text>
+    <text x="56" y="208" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#064E3B">9.5 × 10 ft</text>
+    <text x="56" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="500" fill="#64748B">2.9 × 3.0 m (95 sq ft)</text>
+    <text x="56" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#059669">Great for solo sleepers</text>
+  </g>
+
+  <!-- 5. TWIN / SINGLE (38" x 75" / 97 x 191 cm) -->
+  <g transform="translate(592, 100)">
+    <rect x="0" y="0" width="88" height="164" rx="8" fill="url(#gTwin)" stroke="#B45309" stroke-width="1.5" />
+    <!-- Pillow -->
+    <rect x="14" y="10" width="60" height="30" rx="4" fill="#FFFFFF" fill-opacity="0.9" />
+    <!-- Labels -->
+    <text x="44" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">TWIN</text>
+    <text x="44" y="100" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#FEF3C7">38″ × 75″</text>
+    <text x="44" y="116" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="600" fill="#FDE68A">3.17 × 6.25 ft</text>
+    <text x="44" y="130" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="500" fill="#FCD34D">97 × 191 cm</text>
+    <text x="44" y="150" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">Single sleeper</text>
+
+    <!-- Details Box -->
+    <rect x="0" y="174" width="88" height="79" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+    <text x="44" y="192" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#B45309">Min. Room</text>
+    <text x="44" y="208" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#78350F">8 × 10 ft</text>
+    <text x="44" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="500" fill="#64748B">2.4 × 3.0 m (80 sq ft)</text>
+    <text x="44" y="240" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#D97706">Kids &amp; Bunk Beds</text>
+  </g>
+
+  <!-- Side comparison summary card -->
+  <g transform="translate(690, 100)">
+    <rect x="0" y="0" width="75" height="253" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    <text x="37" y="24" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#334155">CLEARANCE</text>
+    <text x="37" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#2563EB">Sides:</text>
+    <text x="37" y="56" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#0F172A">30″–36″</text>
+    <text x="37" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#64748B">(76–91 cm)</text>
+
+    <line x1="8" y1="80" x2="67" y2="80" stroke="#E2E8F0" stroke-width="1" />
+
+    <text x="37" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#2563EB">Foot:</text>
+    <text x="37" y="112" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#0F172A">36″+</text>
+    <text x="37" y="126" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#64748B">(91 cm)</text>
+
+    <line x1="8" y1="136" x2="67" y2="136" stroke="#E2E8F0" stroke-width="1" />
+
+    <text x="37" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#2563EB">Nightstand:</text>
+    <text x="37" y="168" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#0F172A">24″–32″</text>
+    <text x="37" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#64748B">(61–81 cm)</text>
+
+    <line x1="8" y1="192" x2="67" y2="192" stroke="#E2E8F0" stroke-width="1" />
+
+    <text x="37" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700" fill="#64748B">Doorway:</text>
+    <text x="37" y="224" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#0F172A">32″ min</text>
+    <text x="37" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" font-weight="600" fill="#059669">entry clear</text>
+  </g>
+
+  <!-- Bottom Key Comparison Callout -->
+  <g transform="translate(35, 365)">
+    <rect x="0" y="0" width="730" height="118" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+    
+    <!-- King vs Queen Highlight -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="335" height="80" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1" />
+      <text x="15" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1D4ED8">
+        👑 King vs Queen: What is the Real Difference?
+      </text>
+      <text x="15" y="44" font-family="system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569">
+        • King is <tspan font-weight="700" fill="#1E3A8A">16 inches (41 cm) wider</tspan> than Queen.
+      </text>
+      <text x="15" y="60" font-family="system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569">
+        • Both share the exact same 80-inch (203 cm) length.
+      </text>
+      <text x="15" y="74" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2563EB">
+        King provides 38″ sleeping width per person vs 30″ on Queen.
+      </text>
+    </g>
+
+    <!-- Cal King vs Standard King Highlight -->
+    <g transform="translate(375, 20)">
+      <rect x="0" y="0" width="335" height="80" rx="8" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1" />
+      <text x="15" y="24" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#4338CA">
+        📏 Cal King vs Standard King: Which Fits Better?
+      </text>
+      <text x="15" y="44" font-family="system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569">
+        • Cal King is <tspan font-weight="700" fill="#312E81">4 inches narrower</tspan> (72″ vs 76″).
+      </text>
+      <text x="15" y="60" font-family="system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#475569">
+        • Cal King is <tspan font-weight="700" fill="#312E81">4 inches longer</tspan> (84″ vs 80″) — ideal for &gt; 6′2″ sleepers.
+      </text>
+      <text x="15" y="74" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#4F46E5">
+        Cal King fits better in narrower, longer primary bedrooms.
+      </text>
+    </g>
+  </g>
+</svg>
+

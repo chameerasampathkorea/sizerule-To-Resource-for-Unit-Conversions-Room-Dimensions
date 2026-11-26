@@ -5,25 +5,26 @@ import { useState, useCallback } from "react";
 interface BedSize {
   name: string;
   nameEs: string;
+  namePt: string;
+  nameDe: string;
   widthIn: number;
   lengthIn: number;
 }
 
 const BED_SIZES: BedSize[] = [
-  { name: "Twin", nameEs: "Individual (Twin)", widthIn: 38, lengthIn: 75 },
-  { name: "Twin XL", nameEs: "Individual XL (Twin XL)", widthIn: 38, lengthIn: 80 },
-  { name: "Full / Double", nameEs: "Matrimonial / Doble (Full)", widthIn: 54, lengthIn: 75 },
-  { name: "Queen", nameEs: "Queen", widthIn: 60, lengthIn: 80 },
-  { name: "King", nameEs: "King", widthIn: 76, lengthIn: 80 },
-  { name: "California King", nameEs: "California King", widthIn: 72, lengthIn: 84 },
+  { name: "Twin", nameEs: "Individual (Twin)", namePt: "Solteiro (Twin)", nameDe: "Einzelbett (Twin)", widthIn: 38, lengthIn: 75 },
+  { name: "Twin XL", nameEs: "Individual XL (Twin XL)", namePt: "Solteiro King (Twin XL)", nameDe: "Einzelbett XL (Twin XL)", widthIn: 38, lengthIn: 80 },
+  { name: "Full / Double", nameEs: "Matrimonial / Doble (Full)", namePt: "Cama de Casal (Full)", nameDe: "Standard-Doppelbett (Full)", widthIn: 54, lengthIn: 75 },
+  { name: "Queen", nameEs: "Queen", namePt: "Queen Size", nameDe: "Queen Size", widthIn: 60, lengthIn: 80 },
+  { name: "King", nameEs: "King", namePt: "King Size", nameDe: "King Size", widthIn: 76, lengthIn: 80 },
+  { name: "California King", nameEs: "California King", namePt: "California King", nameDe: "California King", widthIn: 72, lengthIn: 84 },
 ];
 
 interface BedroomCalculatorProps {
-  locale?: "en" | "es";
+  locale?: "en" | "es" | "pt" | "de";
 }
 
 export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
-  const isEs = locale === "es";
   const [lengthFt, setLengthFt] = useState("12");
   const [widthFt, setWidthFt] = useState("12");
   const [unit, setUnit] = useState<"ft" | "m">("ft");
@@ -62,25 +63,111 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
     });
   }, [resultText]);
 
+  const t = {
+    en: {
+      heading: "Room Dimensions & Bed Fit Visualizer",
+      sub: "Check square footage and mattress clearance in real-time",
+      ft: "Feet (ft)",
+      m: "Meters (m)",
+      length: "Room Length",
+      width: "Room Width",
+      areaHeading: "Total Room Area",
+      copy: "Copy Area",
+      copied: "✓ Copied",
+      clearanceHeading: "Bed Size Clearance Compatibility",
+      clearanceSub: "Calculated with standard 2ft walk paths",
+      fits: "Fits Comfortably",
+      tight: "Tight Fit",
+      tooTight: "Too Tight",
+    },
+    es: {
+      heading: "Calculadora de Medidas de Dormitorio y Cama",
+      sub: "Calcula los metros cuadrados y la holgura del colchón en tiempo real",
+      ft: "Pies (ft)",
+      m: "Metros (m)",
+      length: "Largo de la habitación",
+      width: "Ancho de la habitación",
+      areaHeading: "Área Total de la Habitación",
+      copy: "Copiar Área",
+      copied: "✓ Copiado",
+      clearanceHeading: "Compatibilidad y Holgura de Cama",
+      clearanceSub: "Calculado con 60 cm de paso libre estándar",
+      fits: "Entra Cómodamente",
+      tight: "Ajustado",
+      tooTight: "Demasiado Grande",
+    },
+    pt: {
+      heading: "Calculadora de Tamanho de Quarto e Colchão",
+      sub: "Calcule a metragem quadrada e a circulação da cama em tempo real",
+      ft: "Pés (ft)",
+      m: "Metros (m)",
+      length: "Comprimento do quarto",
+      width: "Largura do quarto",
+      areaHeading: "Área Total do Quarto",
+      copy: "Copiar Área",
+      copied: "✓ Copiado",
+      clearanceHeading: "Compatibilidade e Espaço de Circulação",
+      clearanceSub: "Calculado com 60 cm de circulação mínima",
+      fits: "Cabe com Folga",
+      tight: "Ajustado",
+      tooTight: "Muito Grande",
+    },
+    de: {
+      heading: "Schlafzimmergröße & Betten-Passform-Rechner",
+      sub: "Berechnen Sie Quadratmeter und Bettabstände in Echtzeit",
+      ft: "Fuß (ft)",
+      m: "Meter (m)",
+      length: "Raumlänge",
+      width: "Raumbreite",
+      areaHeading: "Gesamte Raumfläche",
+      copy: "Fläche kopieren",
+      copied: "✓ Kopiert",
+      clearanceHeading: "Bettgrößen-Kompatibilität & Mindestabstand",
+      clearanceSub: "Berechnet mit empfohlenen 60 cm Durchgangsbreite",
+      fits: "Passt komfortabel",
+      tight: "Knapper Durchgang",
+      tooTight: "Zu groß für den Raum",
+    },
+  }[locale] || {
+    heading: "Room Dimensions & Bed Fit Visualizer",
+    sub: "Check square footage and mattress clearance in real-time",
+    ft: "Feet (ft)",
+    m: "Meters (m)",
+    length: "Room Length",
+    width: "Room Width",
+    areaHeading: "Total Room Area",
+    copy: "Copy Area",
+    copied: "✓ Copied",
+    clearanceHeading: "Bed Size Clearance Compatibility",
+    clearanceSub: "Calculated with standard 2ft walk paths",
+    fits: "Fits Comfortably",
+    tight: "Tight Fit",
+    tooTight: "Too Tight",
+  };
+
+  const getBedName = (bed: BedSize) => {
+    if (locale === "es") return bed.nameEs;
+    if (locale === "pt") return bed.namePt;
+    if (locale === "de") return bed.nameDe;
+    return bed.name;
+  };
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h3 className="text-lg font-bold text-slate-900">
-            {isEs
-              ? "Calculadora de Medidas de Dormitorio y Cama"
-              : "Room Dimensions & Bed Fit Visualizer"}
+            {t.heading}
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            {isEs
-              ? "Calcula los metros cuadrados y la holgura del colchón en tiempo real"
-              : "Check square footage and mattress clearance in real-time"}
+            {t.sub}
           </p>
         </div>
 
         {/* Unit toggle */}
         <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
           <button
+            type="button"
             onClick={() => setUnit("ft")}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
               unit === "ft"
@@ -88,9 +175,10 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            {isEs ? "Pies (ft)" : "Feet (ft)"}
+            {t.ft}
           </button>
           <button
+            type="button"
             onClick={() => setUnit("m")}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
               unit === "m"
@@ -98,7 +186,7 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            {isEs ? "Metros (m)" : "Meters (m)"}
+            {t.m}
           </button>
         </div>
       </div>
@@ -109,7 +197,7 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
             htmlFor="room-length"
             className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
           >
-            {isEs ? "Largo de la habitación" : "Room Length"} ({unit})
+            {t.length} ({unit})
           </label>
           <input
             id="room-length"
@@ -118,7 +206,7 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
             step="0.1"
             value={lengthFt}
             onChange={(e) => setLengthFt(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-lg text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all shadow-2xs"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-lg text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all shadow-2xs font-mono"
           />
         </div>
         <div>
@@ -126,7 +214,7 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
             htmlFor="room-width"
             className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5"
           >
-            {isEs ? "Ancho de la habitación" : "Room Width"} ({unit})
+            {t.width} ({unit})
           </label>
           <input
             id="room-width"
@@ -135,7 +223,7 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
             step="0.1"
             value={widthFt}
             onChange={(e) => setWidthFt(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-lg text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all shadow-2xs"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-lg text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all shadow-2xs font-mono"
           />
         </div>
       </div>
@@ -146,18 +234,19 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-blue-50/90 border border-blue-200/80 px-4 py-3.5 mb-6 shadow-2xs">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">
-                {isEs ? "Área Total de la Habitación" : "Total Room Area"}
+                {t.areaHeading}
               </span>
-              <p className="text-slate-900 font-bold text-base sm:text-lg">
+              <p className="text-slate-900 font-bold text-base sm:text-lg font-mono">
                 {resultText}
               </p>
             </div>
             <button
+              type="button"
               onClick={handleCopy}
               className="self-start sm:self-auto shrink-0 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-colors active:scale-95"
-              aria-label={isEs ? "Copiar área" : "Copy result"}
+              aria-label={t.copy}
             >
-              {copied ? (isEs ? "✓ Copiado" : "✓ Copied") : (isEs ? "Copiar Área" : "Copy Area")}
+              {copied ? t.copied : t.copy}
             </button>
           </div>
 
@@ -165,14 +254,10 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
           <div>
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                {isEs
-                  ? "Compatibilidad y Holgura de Cama"
-                  : "Bed Size Clearance Compatibility"}
+                {t.clearanceHeading}
               </h4>
               <span className="text-2xs text-slate-500">
-                {isEs
-                  ? "Calculado con 60 cm de paso libre estándar"
-                  : "Calculated with standard 2ft walk paths"}
+                {t.clearanceSub}
               </span>
             </div>
 
@@ -194,9 +279,9 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
                     </span>
                     <div>
                       <p className="text-sm font-bold text-slate-900">
-                        {isEs ? bed.nameEs : bed.name}
+                        {getBedName(bed)}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 font-mono">
                         {bed.widthIn}″ × {bed.lengthIn}″ ({(bed.widthIn / 12).toFixed(1)}′ × {(bed.lengthIn / 12).toFixed(1)}′)
                       </p>
                     </div>
@@ -211,10 +296,10 @@ export function BedroomCalculator({ locale = "en" }: BedroomCalculatorProps) {
                     }`}
                   >
                     {bed.fits
-                      ? (isEs ? "Entra Cómodamente" : "Fits Comfortably")
+                      ? t.fits
                       : bed.tight
-                        ? (isEs ? "Ajustado" : "Tight Fit")
-                        : (isEs ? "Demasiado Grande" : "Too Tight")}
+                        ? t.tight
+                        : t.tooTight}
                   </span>
                 </div>
               ))}

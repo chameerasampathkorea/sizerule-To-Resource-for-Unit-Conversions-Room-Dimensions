@@ -11,16 +11,17 @@ const page = getPageData("es-cm-to-feet");
 export const metadata: Metadata = buildPageMetadata("es-cm-to-feet");
 
 const ALTURAS_POPULARES = [
+  { cm: 60, desc: "60 cm a pies: Fondo estándar de encimera y lavabo (1′ 11,6″)" },
   { cm: 90, desc: "Altura estándar de encimera de cocina" },
-  { cm: 150, desc: "Estatura baja / Altura de referencia" },
+  { cm: 150, desc: "150 cm a pies: Largo de bañera / Estatura baja de referencia (4′ 11″)" },
   { cm: 160, desc: "Estatura promedio femenina" },
   { cm: 165, desc: "Estatura media femenina internacional" },
   { cm: 170, desc: "Estatura de referencia común (5′ 7″)" },
   { cm: 175, desc: "Estatura promedio masculina" },
-  { cm: 180, desc: "Estatura alta estándar (5′ 11″)" },
+  { cm: 180, desc: "180 cm a pies: Estatura alta estándar (5′ 11″)" },
   { cm: 185, desc: "Estatura muy alta (6′ 1″)" },
   { cm: 190, desc: "Estatura deportiva / Atletas (6′ 3″)" },
-  { cm: 200, desc: "Largo estándar de colchón / Marco de puerta (6′ 7″)" },
+  { cm: 200, desc: "200 cm a pies: Largo estándar de colchón / Marco de puerta (6′ 7″)" },
   { cm: 213, desc: "Altura estándar de puerta (7 pies exactos)" },
   { cm: 240, desc: "Altura mínima estándar de techo (8 pies)" },
   { cm: 280, desc: "Altura de techo alto / Techo moderno (9′ 2″)" },
@@ -71,6 +72,111 @@ export default function SpanishCmToFeetPage() {
       {/* Interactive Calculator */}
       <section className="mb-12">
         <CmToFeetCalculator locale="es" />
+      </section>
+
+      {/* Dedicated Section: Convertir centímetros a pies y pulgadas */}
+      <section className="mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 mb-1 border border-blue-200/60">
+              <span>★ Medidas Clave</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              Convertir centímetros a pies y pulgadas (Tabla de CM a Pies y Pulgadas)
+            </h2>
+          </div>
+          <span className="text-xs text-slate-500 mt-1 sm:mt-0">Conversiones más consultadas</span>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Card 1: 60 cm a pies */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-blue-300 transition-all flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold text-blue-700 uppercase tracking-wider bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                  60 cm a pies
+                </span>
+                <span className="text-xs text-slate-500 font-mono">1.97 ft</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1">
+                60 cm a Pies
+              </h3>
+              <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                <strong>60 cm a pies</strong> equivale a <strong>1,97 pies</strong> (1,9685 ft), lo que corresponde a <strong>1 pie y 11,6 pulgadas (1′ 11,6″)</strong> — prácticamente 2 pies.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-2.5 font-mono text-xs text-slate-700 border border-slate-200">
+              <div className="font-bold text-blue-700">1,97 ft (1′ 11,6″)</div>
+              <div className="text-2xs text-slate-500 font-sans mt-0.5">Fondo estándar de encimera</div>
+            </div>
+          </div>
+
+          {/* Card 2: 150 cm a pies */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-blue-300 transition-all flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
+                  150 cm a pies
+                </span>
+                <span className="text-xs text-slate-500 font-mono">4.92 ft</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1">
+                150 cm a Pies
+              </h3>
+              <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                <strong>150 cm a pies</strong> equivale a <strong>4,92 pies</strong> (4,9213 ft), o <strong>4 pies y 11,06 pulgadas (4′ 11″)</strong> — casi 5 pies exactos.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-2.5 font-mono text-xs text-slate-700 border border-slate-200">
+              <div className="font-bold text-indigo-700">4,92 ft (4′ 11,06″)</div>
+              <div className="text-2xs text-slate-500 font-sans mt-0.5">Largo de bañera / Estatura baja</div>
+            </div>
+          </div>
+
+          {/* Card 3: 180 cm a pies */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-blue-300 transition-all flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold text-purple-700 uppercase tracking-wider bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                  180 cm a pies
+                </span>
+                <span className="text-xs text-slate-500 font-mono">5.91 ft</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1">
+                180 cm a Pies
+              </h3>
+              <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                <strong>180 cm a pies</strong> equivale a <strong>5,91 pies</strong> (5,9055 ft), o exactamente <strong>5 pies y 10,87 pulgadas (5′ 11″)</strong>.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-2.5 font-mono text-xs text-slate-700 border border-slate-200">
+              <div className="font-bold text-purple-700">5,91 ft (5′ 10,87″)</div>
+              <div className="text-2xs text-slate-500 font-sans mt-0.5">Estatura alta estándar (~5′ 11″)</div>
+            </div>
+          </div>
+
+          {/* Card 4: 200 cm a pies */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-blue-300 transition-all flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  200 cm a pies
+                </span>
+                <span className="text-xs text-slate-500 font-mono">6.56 ft</span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1">
+                200 cm a Pies
+              </h3>
+              <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                <strong>200 cm a pies</strong> equivale a <strong>6,56 pies</strong> (6,5617 ft), o <strong>6 pies y 6,74 pulgadas (6′ 6 3/4″)</strong>. 2 metros completos.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-2.5 font-mono text-xs text-slate-700 border border-slate-200">
+              <div className="font-bold text-emerald-700">6,56 ft (6′ 6,74″)</div>
+              <div className="text-2xs text-slate-500 font-sans mt-0.5">Largo de colchón / Altura puerta</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Popular Benchmarks Table */}

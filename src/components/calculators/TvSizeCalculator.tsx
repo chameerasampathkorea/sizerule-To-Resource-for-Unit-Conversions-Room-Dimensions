@@ -23,7 +23,6 @@ export function TvSizeCalculator() {
   const minDist4k = 1.0; // can sit as close as 1× the diagonal
   const minDist1080p = 1.5; // should sit at least 1.5× the diagonal
   const factor = resolution === "4k" ? minDist4k : minDist1080p;
-  const resIdeal = distIn / (factor * 1.5);
   const resMax = distIn / factor;
 
   // Pick the primary recommendation range

@@ -1,0 +1,14 @@
+# SizeRule – security headers for Hostinger
+#
+# DO NOT upload this file as-is. Open the existing .htaccess in Hostinger
+# File Manager (public_html/.htaccess), and paste the block below at the END
+# of it, keeping every rule that is already there (HTTPS / www redirects etc.).
+# Then check https://securityheaders.com/?q=sizerule.com
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

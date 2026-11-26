@@ -4,24 +4,51 @@ interface FAQSectionProps {
   faqs: FAQ[];
   title?: string;
   subtitle?: string;
+  locale?: "en" | "es" | "pt" | "de";
 }
 
 export function FAQSection({
   faqs,
-  title = "Frequently Asked Questions",
-  subtitle = "Quick answers to common measurement and sizing questions.",
+  title,
+  subtitle,
+  locale = "en",
 }: FAQSectionProps) {
   if (faqs.length === 0) return null;
+
+  const defaultTitles = {
+    en: {
+      title: "Frequently Asked Questions",
+      subtitle: "Quick answers to common measurement and sizing questions.",
+    },
+    es: {
+      title: "Preguntas Frecuentes",
+      subtitle: "Respuestas rápidas a dudas comunes sobre medidas y conversiones.",
+    },
+    pt: {
+      title: "Perguntas Frequentes",
+      subtitle: "Respostas rápidas para dúvidas comuns sobre medidas e conversões.",
+    },
+    de: {
+      title: "Häufig gestellte Fragen (FAQ)",
+      subtitle: "Schnelle Antworten auf die wichtigsten Fragen zu Maßen und Umrechnungen.",
+    },
+  }[locale] || {
+    title: "Frequently Asked Questions",
+    subtitle: "Quick answers to common measurement and sizing questions.",
+  };
+
+  const finalTitle = title || defaultTitles.title;
+  const finalSubtitle = subtitle !== undefined ? subtitle : defaultTitles.subtitle;
 
   return (
     <section className="mt-14 pt-8 border-t border-slate-200">
       <div className="mb-6">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-          {title}
+          {finalTitle}
         </h2>
-        {subtitle && (
+        {finalSubtitle && (
           <p className="text-sm text-slate-500 mt-1">
-            {subtitle}
+            {finalSubtitle}
           </p>
         )}
       </div>

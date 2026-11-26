@@ -1,0 +1,34 @@
+# SizeRule
+
+> SizeRule (https://sizerule.com) offers free unit converters, standard room dimension guides and home-improvement calculators. Every tool shows the formula, worked examples and a full conversion or reference table. Available in English, Spanish, Portuguese and German.
+
+## Unit converters
+- [Inches to Feet](https://sizerule.com/converter/inches-to-feet/): inches to decimal feet and feet + inches, table 1–200 in
+- [CM to Feet & Inches](https://sizerule.com/converter/cm-to-feet/): centimeters to feet and inches, common heights, table 1–300 cm
+- [CM to Inches](https://sizerule.com/converter/cm-to-inches/): centimeters to decimal and fractional inches
+- [Meters to Feet](https://sizerule.com/converter/meters-to-feet/): meters to feet and inches, common heights
+- [MM to Inches](https://sizerule.com/converter/mm-to-inches/): millimeters to decimal and fractional inches (1/16, 1/32, 1/64)
+
+## Room dimension guides
+- [Standard Bedroom Sizes](https://sizerule.com/dimensions/standard-bedroom-size/): master, medium, small and kids bedroom dimensions
+- [Small Bathroom Dimensions](https://sizerule.com/dimensions/small-bathroom-dimensions/): half, three-quarter, full and master bath sizes and clearances
+- [Kitchen Counter Height](https://sizerule.com/dimensions/standard-kitchen-counter-height/): countertop, island and cabinet heights
+- [Bedroom TV Size](https://sizerule.com/dimensions/bedroom-tv-size/): TV size by viewing distance
+- [Dining Table Height](https://sizerule.com/dimensions/dining-table-height/): standard, counter and bar heights, seating capacity
+- [Living Room Rug Sizes](https://sizerule.com/dimensions/rug-size-for-living-room/): 5x8, 8x10, 9x12 and placement rules
+- [King vs Queen Bed](https://sizerule.com/dimensions/king-vs-queen-bed-dimensions/): mattress dimensions and room fit
+
+## Calculators
+- [Room Square Footage](https://sizerule.com/calculator/room-square-footage/): area for rectangle, L-shape and bay-window rooms
+- [Tile Calculator](https://sizerule.com/calculator/tile-calculator/): tiles, boxes and waste for floors and walls
+- [Paint Calculator](https://sizerule.com/calculator/paint-calculator/): gallons and liters for walls and ceilings
+- [2D Room Layout Planner](https://sizerule.com/tools/2d-room-layout-planner/): drag-and-drop furniture planner
+
+## Other languages
+- [Español](https://sizerule.com/es/)
+- [Português](https://sizerule.com/pt/)
+- [Deutsch](https://sizerule.com/de/)
+
+## About
+- [About SizeRule](https://sizerule.com/about/)
+- [Contact](https://sizerule.com/contact/)

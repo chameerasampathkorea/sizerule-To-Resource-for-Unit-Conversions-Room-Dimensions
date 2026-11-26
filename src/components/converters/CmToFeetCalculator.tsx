@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 
 interface CmToFeetCalculatorProps {
-  locale?: "en" | "es";
+  locale?: "en" | "es" | "pt" | "de";
 }
 
 export function CmToFeetCalculator({ locale = "en" }: CmToFeetCalculatorProps) {
@@ -30,7 +30,12 @@ export function CmToFeetCalculator({ locale = "en" }: CmToFeetCalculatorProps) {
     });
   }, [resultText]);
 
-  const isEs = locale === "es";
+  const t = {
+    en: { label: "Centimeters value", placeholder: "e.g. 180", heading: "Converted Result", copy: "Copy Result", copied: "✓ Copied" },
+    es: { label: "Valor en centímetros", placeholder: "ej. 180", heading: "Resultado Convertido", copy: "Copiar Resultado", copied: "✓ Copiado" },
+    pt: { label: "Valor em centímetros", placeholder: "ex. 180", heading: "Resultado Convertido", copy: "Copiar Resultado", copied: "✓ Copiado" },
+    de: { label: "Wert in Zentimetern", placeholder: "z.B. 180", heading: "Umgerechnetes Ergebnis", copy: "Ergebnis kopieren", copied: "✓ Kopiert" },
+  }[locale] || { label: "Centimeters value", placeholder: "e.g. 180", heading: "Converted Result", copy: "Copy Result", copied: "✓ Copied" };
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-xs">
@@ -38,7 +43,7 @@ export function CmToFeetCalculator({ locale = "en" }: CmToFeetCalculatorProps) {
         htmlFor="cm-feet-input"
         className="block text-sm font-semibold text-slate-800 mb-2"
       >
-        {isEs ? "Valor en centímetros" : "Centimeters value"}
+        {t.label}
       </label>
       <div className="relative">
         <input
@@ -48,8 +53,8 @@ export function CmToFeetCalculator({ locale = "en" }: CmToFeetCalculatorProps) {
           step="any"
           value={cm}
           onChange={(e) => setCm(e.target.value)}
-          placeholder={isEs ? "ej. 180" : "e.g. 180"}
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-lg text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all shadow-2xs"
+          placeholder={t.placeholder}
+          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base sm:text-lg text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all shadow-2xs font-mono"
         />
         <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold uppercase text-slate-400 pointer-events-none">
           CM
@@ -60,18 +65,18 @@ export function CmToFeetCalculator({ locale = "en" }: CmToFeetCalculatorProps) {
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-blue-50/90 border border-blue-200/80 px-4 py-3.5 shadow-2xs">
           <div className="flex-1">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-0.5">
-              {isEs ? "Resultado Convertido" : "Converted Result"}
+              {t.heading}
             </span>
-            <p className="text-slate-900 font-semibold text-base sm:text-lg">
+            <p className="text-slate-900 font-semibold text-base sm:text-lg font-mono">
               {resultText}
             </p>
           </div>
           <button
             onClick={handleCopy}
             className="self-start sm:self-auto shrink-0 rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-1.5 text-xs font-semibold shadow-2xs transition-colors active:scale-95"
-            aria-label={isEs ? "Copiar resultado" : "Copy result"}
+            aria-label={t.copy}
           >
-            {copied ? (isEs ? "✓ Copiado" : "✓ Copied") : (isEs ? "Copiar Resultado" : "Copy Result")}
+            {copied ? t.copied : t.copy}
           </button>
         </div>
       )}

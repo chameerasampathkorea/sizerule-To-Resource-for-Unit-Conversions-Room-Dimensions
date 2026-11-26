@@ -31,7 +31,10 @@ function generateTable() {
 const tableRows = generateTable();
 
 const PULGADAS_COMUNES = [
+  { inVal: 1, ftDec: "0.0833 ft", ftIn: "0′ 1″", desc: "¿Cuánto es 1 pulgada en pies? (1/12 de pie)" },
+  { inVal: 2, ftDec: "0.1667 ft", ftIn: "0′ 2″", desc: "2 pulgadas en pies (1/6 de pie)" },
   { inVal: 12, ftDec: "1.0000 ft", ftIn: "1′ 0″", desc: "1 pie exacto" },
+  { inVal: 13, ftDec: "1.0833 ft", ftIn: "1′ 1″", desc: "13 pulgadas en pies (1 pie y 1 pulgada)" },
   { inVal: 24, ftDec: "2.0000 ft", ftIn: "2′ 0″", desc: "2 pies (ancho mínimo de puerta interior)" },
   { inVal: 30, ftDec: "2.5000 ft", ftIn: "2′ 6″", desc: "2.5 pies (ancho común de puerta de recámara)" },
   { inVal: 36, ftDec: "3.0000 ft", ftIn: "3′ 0″", desc: "3 pies (1 yarda / paso libre estándar)" },
@@ -41,6 +44,7 @@ const PULGADAS_COMUNES = [
   { inVal: 76, ftDec: "6.3333 ft", ftIn: "6′ 4″", desc: "Ancho de cama King estándar" },
   { inVal: 84, ftDec: "7.0000 ft", ftIn: "7′ 0″", desc: "7 pies (altura estándar de puerta residencial)" },
   { inVal: 96, ftDec: "8.0000 ft", ftIn: "8′ 0″", desc: "8 pies (altura estándar de techos residenciales)" },
+  { inVal: 100, ftDec: "8.3333 ft", ftIn: "8′ 4″", desc: "100 pulgadas a pies (8 pies y 4 pulgadas)" },
 ];
 
 export default function SpanishInchesToFeetPage() {
@@ -83,7 +87,7 @@ export default function SpanishInchesToFeetPage() {
       <section className="mb-12">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-4">
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-            Medidas Clave de Pulgadas a Pies
+            Pulgadas a pies (Convertir pulgadas a pies y pulgadas)
           </h2>
           <span className="text-xs text-slate-500 mt-1 sm:mt-0">Dimensiones habituales en planos y carpintería</span>
         </div>
@@ -116,7 +120,7 @@ export default function SpanishInchesToFeetPage() {
       <section className="mb-12">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-xs">
           <h2 className="text-xl font-bold text-slate-900 mb-3">
-            ¿Cómo Convertir Pulgadas a Pies?
+            ¿Cómo Convertir Pulgadas a Pies y Pulgadas?
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed mb-4">
             Un pie contiene exactamente <strong>12 pulgadas</strong>. Para calcular cuántos pies corresponden a un número de pulgadas, simplemente divide entre 12:
@@ -130,7 +134,7 @@ export default function SpanishInchesToFeetPage() {
             </div>
           </div>
           <p className="text-xs text-slate-500 leading-relaxed">
-            Ejemplo: 42 pulgadas ÷ 12 = 3,5 pies (3 pies y 6 pulgadas).
+            Ejemplo: 42 pulgadas ÷ 12 = 3,5 pies (3 pies y 6 pulgadas). Para 1 pulgada: 1 ÷ 12 = 0,0833 pies. Para 13 pulgadas: 13 ÷ 12 = 1 pie y 1 pulgada (1,0833 pies).
           </p>
         </div>
       </section>
@@ -169,8 +173,8 @@ export default function SpanishInchesToFeetPage() {
       {/* FAQs */}
       <FAQSection
         faqs={page.faqs}
-        title="Preguntas Frecuentes sobre Pulgadas y Pies"
-        subtitle="Respuestas claras a dudas habituales sobre medidas imperiales."
+        title="Preguntas Frecuentes: Pulgadas a pies (Convertir pulgadas a pies y pulgadas)"
+        subtitle="Respuestas claras a dudas habituales sobre medidas imperiales y conversión a pies."
       />
 
       {/* Internal Linking Engine */}

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none" shape-rendering="geometricPrecision">
+  <defs>
+    <pattern id="rugGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+    <linearGradient id="rugGrad5x8" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="rugGrad8x10" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="rugGrad9x12" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect width="800" height="500" rx="16" fill="url(#rugGrid)" />
+
+  <!-- Diagram Header -->
+  <g transform="translate(35, 30)">
+    <text x="0" y="0" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#0F172A">
+      Living Room Rug Size &amp; Placement Layout Guide
+    </text>
+    <text x="0" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#64748B">
+      Standard interior design layout rules for 5×8, 8×10, and 9×12 ft area rugs relative to standard 84″ sofas
+    </text>
+  </g>
+
+  <!-- Section 1: 5x8 FT - ALL LEGS OFF / COFFEE TABLE ONLY -->
+  <g transform="translate(35, 85)">
+    <!-- Room border -->
+    <rect x="0" y="0" width="225" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="12" y="10" width="201" height="26" rx="6" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1" />
+    <text x="112" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#92400E">5′ × 8′ (152 × 244 cm)</text>
+
+    <!-- Sofa (84" x 36") - placed outside rug -->
+    <rect x="25" y="55" width="175" height="48" rx="6" fill="#94A3B8" stroke="#64748B" stroke-width="1.5" />
+    <!-- Sofa Cushions -->
+    <line x1="83" y1="55" x2="83" y2="103" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2" />
+    <line x1="141" y1="55" x2="141" y2="103" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2" />
+    <text x="112" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">84″ SOFA (OFF RUG)</text>
+
+    <!-- Rug 5x8 (floating between sofa & tv) -->
+    <rect x="35" y="125" width="155" height="95" rx="4" fill="url(#rugGrad5x8)" fill-opacity="0.85" stroke="#B45309" stroke-width="1.5" stroke-dasharray="5 3" />
+    
+    <!-- Coffee table on rug -->
+    <rect x="65" y="150" width="95" height="45" rx="4" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" />
+    <text x="112" y="177" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B45309">Coffee Table</text>
+
+    <!-- Description Card -->
+    <rect x="12" y="250" width="201" height="98" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+    <text x="22" y="270" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0F172A">Layout: All Legs Off</text>
+    <text x="22" y="288" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Fits small living rooms &lt; 150 sq ft</text>
+    <text x="22" y="304" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Only coffee table rests on the rug</text>
+    <text x="22" y="320" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Maintain 14″–18″ to sofa front</text>
+    <text x="22" y="336" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#D97706">Best for: Studios &amp; Compact Apts</text>
+  </g>
+
+  <!-- Section 2: 8x10 FT - FRONT LEGS ONLY (GOLD STANDARD) -->
+  <g transform="translate(285, 85)">
+    <!-- Room border -->
+    <rect x="0" y="0" width="230" height="360" rx="12" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2" />
+    <rect x="12" y="10" width="206" height="26" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1" />
+    <text x="115" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1D4ED8">8′ × 10′ (244 × 305 cm) ★ MOST POPULAR</text>
+
+    <!-- Rug 8x10 -->
+    <rect x="20" y="70" width="190" height="150" rx="4" fill="url(#rugGrad8x10)" fill-opacity="0.85" stroke="#1E40AF" stroke-width="1.5" />
+    
+    <!-- Sofa (84" x 36") - Front half on rug -->
+    <rect x="28" y="50" width="175" height="48" rx="6" fill="#475569" stroke="#334155" stroke-width="1.5" />
+    <line x1="86" y1="50" x2="86" y2="98" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2" />
+    <line x1="144" y1="50" x2="144" y2="98" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2" />
+    <text x="115" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">84″ SOFA (FRONT LEGS ON)</text>
+    <text x="115" y="86" text-anchor="middle" font-family="monospace" font-size="9" font-weight="600" fill="#93C5FD">6″ to 8″ under front legs</text>
+
+    <!-- Coffee table on rug -->
+    <rect x="68" y="130" width="95" height="42" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" />
+    <text x="115" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1D4ED8">Coffee Table</text>
+
+    <!-- Accent Chair on rug edge -->
+    <rect x="155" y="180" width="45" height="34" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" />
+    <text x="177" y="201" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#475569">Chair</text>
+
+    <!-- Description Card -->
+    <rect x="12" y="250" width="206" height="98" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1" />
+    <text x="22" y="270" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1E3A8A">Layout: Front Legs Only</text>
+    <text x="22" y="288" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Gold standard for 150–250 sq ft rooms</text>
+    <text x="22" y="304" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Anchors sofa &amp; armchairs together</text>
+    <text x="22" y="320" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Leaves 6″–8″ extension past sofa sides</text>
+    <text x="22" y="336" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">Best for: Average Living Rooms</text>
+  </g>
+
+  <!-- Section 3: 9x12 FT - ALL LEGS ON -->
+  <g transform="translate(540, 85)">
+    <!-- Room border -->
+    <rect x="0" y="0" width="225" height="360" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="12" y="10" width="201" height="26" rx="6" fill="#D1FAE5" stroke="#A7F3D0" stroke-width="1" />
+    <text x="112" y="27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#065F46">9′ × 12′ (274 × 366 cm)</text>
+
+    <!-- Rug 9x12 (Huge coverage) -->
+    <rect x="10" y="48" width="205" height="190" rx="6" fill="url(#rugGrad9x12)" fill-opacity="0.85" stroke="#065F46" stroke-width="1.5" />
+    
+    <!-- Sofa completely on rug -->
+    <rect x="25" y="58" width="175" height="48" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.5" />
+    <line x1="83" y1="58" x2="83" y2="106" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" />
+    <line x1="141" y1="58" x2="141" y2="106" stroke="#475569" stroke-width="1" stroke-dasharray="2 2" />
+    <text x="112" y="87" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">84″ SOFA (ALL LEGS ON)</text>
+
+    <!-- Coffee Table -->
+    <rect x="65" y="120" width="95" height="42" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" />
+    <text x="112" y="146" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#047857">Coffee Table</text>
+
+    <!-- Two chairs fully on rug -->
+    <rect x="20" y="175" width="42" height="38" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1" />
+    <text x="41" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#065F46">Chair</text>
+
+    <rect x="163" y="175" width="42" height="38" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1" />
+    <text x="184" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#065F46">Chair</text>
+
+    <!-- Description Card -->
+    <rect x="12" y="250" width="201" height="98" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+    <text x="22" y="270" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#065F46">Layout: All Furniture On</text>
+    <text x="22" y="288" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• For large living rooms &gt; 250 sq ft</text>
+    <text x="22" y="304" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Unifies open-concept floor plans</text>
+    <text x="22" y="320" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#64748B">• Leave 18″–24″ bare floor border</text>
+    <text x="22" y="336" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">Best for: Great Rooms &amp; Sectionals</text>
+  </g>
+
+  <!-- Bottom Guidelines Bar -->
+  <g transform="translate(35, 458)">
+    <rect x="0" y="0" width="730" height="28" rx="6" fill="#F1F5F9" />
+    <text x="365" y="18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#475569">
+      KEY RULE: The rug should extend at least 6″ to 8″ on either side of the sofa for visual balance and grounded proportions.
+    </text>
+  </g>
+</svg>
+

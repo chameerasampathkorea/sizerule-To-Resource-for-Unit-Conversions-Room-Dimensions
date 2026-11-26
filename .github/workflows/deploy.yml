@@ -1,0 +1,56 @@
+name: Build & deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at the same time
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site (next build -> out/)
+        run: npm run build
+
+      - name: SEO check (fails the deploy on any SEO error)
+        run: node scripts/seo-check.mjs out
+
+      - name: Deploy to Hostinger over FTP
+        # Skipped until the FTP_SERVER secret is added in the repo settings
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          # Only files this workflow uploaded are ever updated or deleted, so the
+          # server's own .htaccess (HTTPS / www redirects) is never touched.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.htaccess
+
+      - name: Deploy skipped (no FTP secrets yet)
+        if: env.FTP_SERVER == ''
+        run: echo "::notice::Build and SEO check passed. Add FTP_SERVER, FTP_USERNAME and FTP_PASSWORD secrets to deploy."

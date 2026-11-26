@@ -38,7 +38,12 @@ export function Footer() {
           {/* Converters */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3.5">
-              {isSpanish ? "Conversores" : "Converters"}
+              <Link
+                href={isSpanish ? "/es/converter/" : "/converter/"}
+                className="hover:text-blue-600 transition-colors"
+              >
+                {isSpanish ? "Conversores" : "Converters"}
+              </Link>
             </h3>
             <ul className="space-y-2.5">
               <li>
@@ -65,13 +70,34 @@ export function Footer() {
                   {isSpanish ? "CM a Pulgadas" : "CM to Inches"}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/converter/meters-to-feet/"
+                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
+                >
+                  {isSpanish ? "Metros a Pies" : "Meters to Feet"}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/converter/mm-to-inches/"
+                  className="text-sm text-slate-600 hover:text-blue-600 transition-colors"
+                >
+                  {isSpanish ? "MM a Pulgadas" : "MM to Inches"}
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Dimension Guides */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3.5">
-              {isSpanish ? "Guías de Medidas" : "Dimension Guides"}
+              <Link
+                href={isSpanish ? "/es/dimensions/" : "/dimensions/"}
+                className="hover:text-blue-600 transition-colors"
+              >
+                {isSpanish ? "Guías de Medidas" : "Dimension Guides"}
+              </Link>
             </h3>
             <ul className="space-y-2.5">
               <li>
@@ -120,7 +146,12 @@ export function Footer() {
           {/* Calculators & Trust */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 mb-3.5">
-              {isSpanish ? "Calculadoras" : "Calculators & Tools"}
+              <Link
+                href={isSpanish ? "/es/calculator/" : "/calculator/"}
+                className="hover:text-blue-600 transition-colors"
+              >
+                {isSpanish ? "Calculadoras" : "Calculators & Tools"}
+              </Link>
             </h3>
             <ul className="space-y-2.5 mb-6">
               <li>

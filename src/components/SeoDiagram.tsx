@@ -6,11 +6,13 @@ export type DiagramType =
   | "bathroom"
   | "kitchen"
   | "tv-size"
-  | "dining-table";
+  | "dining-table"
+  | "rug"
+  | "mattress";
 
 interface SeoDiagramProps {
   type: DiagramType;
-  locale?: "en" | "es";
+  locale?: "en" | "es" | "pt" | "de";
   className?: string;
 }
 
@@ -22,7 +24,7 @@ interface DiagramMeta {
   title: string;
 }
 
-const DIAGRAM_CONFIGS: Record<DiagramType, { en: DiagramMeta; es: DiagramMeta }> = {
+const DIAGRAM_CONFIGS: Record<DiagramType, Record<string, DiagramMeta>> = {
   bedroom: {
     en: {
       src: "/diagrams/bedroom-bed-sizes.svg",
@@ -39,6 +41,22 @@ const DIAGRAM_CONFIGS: Record<DiagramType, { en: DiagramMeta; es: DiagramMeta }>
         "Figura 1.1: Medidas arquitectónicas de colchones (King, Queen, Matrimonial, Individual) con pasos de circulación estándar y superficie mínima recomendada.",
       sourceText: "Normativa de Edificación Residencial IRC",
       title: "Diagrama de Medidas de Dormitorio y Colchones",
+    },
+    pt: {
+      src: "/diagrams/bedroom-bed-sizes.svg",
+      alt: "Diagrama comparativo de tamanhos de colchão padrão (King, Queen, Casal, Solteiro) e circulação no quarto",
+      caption:
+        "Figura 1.1: Dimensões arquitetônicas de colchões (King, Queen, Casal, Solteiro) com circulações mínimas recomendadas.",
+      sourceText: "Normas de Arquitetura Residencial e Medidas Padrão",
+      title: "Diagrama de Medidas de Quarto e Colchões",
+    },
+    de: {
+      src: "/diagrams/bedroom-bed-sizes.svg",
+      alt: "Vergleichsdiagramm für Standardbettgrößen (King, Queen, Doppelbett, Einzelbett) und Mindestabstände im Schlafzimmer",
+      caption:
+        "Abbildung 1.1: Standardmaße für Matratzen (King, Queen, Doppelbett, Einzelbett) mit empfohlenen Durchgangsbreiten und Mindestgrundrissen.",
+      sourceText: "Architekturstandards & Wohnbaunormen",
+      title: "Standard-Schlafzimmermaße & Bettengrößen-Diagramm",
     },
   },
   bathroom: {
@@ -113,6 +131,74 @@ const DIAGRAM_CONFIGS: Record<DiagramType, { en: DiagramMeta; es: DiagramMeta }>
       title: "Diagrama de Paso Libre de Mesa de Comedor",
     },
   },
+  rug: {
+    en: {
+      src: "/diagrams/living-room-rug-sizes.svg",
+      alt: "Living room rug size and placement diagram comparing 5x8, 8x10, and 9x12 layouts with 84-inch sofa",
+      caption:
+        "Figure 1.6: Standard living room area rug placement guide comparing All-Legs-Off (5×8 ft), Front-Legs-Only (8×10 ft), and All-Legs-On (9×12 ft) furniture layouts.",
+      sourceText: "Interior Design Society & Architectural Standards",
+      title: "Living Room Rug Sizing & Placement Diagram",
+    },
+    es: {
+      src: "/diagrams/living-room-rug-sizes.svg",
+      alt: "Diagrama de medidas y colocación de alfombras en salón (5x8, 8x10 y 9x12 pies con sofá de 84 pulgadas)",
+      caption:
+        "Figura 1.6: Guía de colocación de alfombras de salón comparando patas fuera (5×8 ft), patas delanteras sobre alfombra (8×10 ft) y todos los muebles sobre alfombra (9×12 ft).",
+      sourceText: "Estándares de Diseño de Interiores",
+      title: "Diagrama de Tamaños y Distribución de Alfombras",
+    },
+    pt: {
+      src: "/diagrams/living-room-rug-sizes.svg",
+      alt: "Diagrama de tamanhos e posicionamento de tapetes na sala de estar (5x8, 8x10 e 9x12 pés)",
+      caption:
+        "Figura 1.6: Guia de disposição de tapetes na sala de estar: pés fora (5×8 ft), pés dianteiros sobre o tapete (8×10 ft) e todos os pés sobre o tapete (9×12 ft).",
+      sourceText: "Normas de Design de Interiores",
+      title: "Diagrama de Tamanho de Tapete para Sala",
+    },
+    de: {
+      src: "/diagrams/living-room-rug-sizes.svg",
+      alt: "Teppichgrößen und Platzierungsdiagramm für das Wohnzimmer (5x8, 8x10 und 9x12 Fuß)",
+      caption:
+        "Abbildung 1.6: Leitfaden zur Teppichplatzierung im Wohnzimmer: Alle Beine abseits (5×8 ft), Vorderbeine auf dem Teppich (8×10 ft) und alle Möbel auf dem Teppich (9×12 ft).",
+      sourceText: "Innenarchitektur & Raumgestaltungsstandards",
+      title: "Wohnzimmer-Teppichgrößen & Platzierungs-Diagramm",
+    },
+  },
+  mattress: {
+    en: {
+      src: "/diagrams/mattress-size-comparison.svg",
+      alt: "Complete mattress size comparison diagram showing King, California King, Queen, Full, and Twin dimensions and walkway clearances",
+      caption:
+        "Figure 1.7: Comprehensive mattress comparison chart comparing King (76×80″), California King (72×84″), Queen (60×80″), Full (54×75″), and Twin (38×75″) with 30-to-36-inch walking clearances.",
+      sourceText: "International Sleep Products Association (ISPA) & IRC Codes",
+      title: "Mattress Dimensions & Bedroom Scale Diagram",
+    },
+    es: {
+      src: "/diagrams/mattress-size-comparison.svg",
+      alt: "Diagrama completo de medidas de colchones: King, California King, Queen, Matrimonial y Twin con distancias de paso",
+      caption:
+        "Figura 1.7: Comparación exhaustiva de dimensiones de colchones (King, Cal King, Queen, Matrimonial, Individual) y pasillos mínimos de 76 a 91 cm.",
+      sourceText: "Normas Internacionales de Productos del Descanso (ISPA)",
+      title: "Diagrama Comparativo de Medidas de Colchones",
+    },
+    pt: {
+      src: "/diagrams/mattress-size-comparison.svg",
+      alt: "Diagrama comparativo de tamanhos de colchão: King, Cal King, Queen, Casal e Solteiro",
+      caption:
+        "Figura 1.7: Comparativo de colchões (King, Cal King, Queen, Casal e Solteiro) com circulações mínimas recomendadas.",
+      sourceText: "Padrões de Medidas ISPA e Normas Residenciais",
+      title: "Diagrama de Comparação de Medidas de Colchões",
+    },
+    de: {
+      src: "/diagrams/mattress-size-comparison.svg",
+      alt: "Vollständiges Matratzengrößen-Vergleichsdiagramm für King, California King, Queen, Full und Twin",
+      caption:
+        "Abbildung 1.7: Detaillierter Vergleich der Matratzenmaße (King, Cal King, Queen, Full, Twin) mit 76–91 cm Durchgangsbreiten.",
+      sourceText: "Internationale Standards für Schlafprodukte & Wohnnormen",
+      title: "Matratzen-Größenvergleich & Raummaß-Diagramm",
+    },
+  },
 };
 
 export function SeoDiagram({
@@ -145,7 +231,7 @@ export function SeoDiagram({
           src={meta.src}
           alt={meta.alt}
           width={800}
-          height={500}
+          height={type === "kitchen" ? 570 : 500}
           className="w-full h-auto object-contain"
           priority={false}
           loading="lazy"

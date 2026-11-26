@@ -46,20 +46,51 @@ const DIAGRAM_SCHEMA_MAP: Record<
   },
 };
 
+// Update CONTENT_LAST_REVIEWED whenever guide content is materially revised.
+const CONTENT_PUBLISHED = "2026-10-25";
+const CONTENT_LAST_REVIEWED = "2026-11-17";
+
+const SIZERULE_ORG = {
+  "@type": "Organization",
+  name: "SizeRule",
+  url: "https://sizerule.com",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://sizerule.com/logo.svg",
+  },
+};
+
+// Informational pages are not articles; give them their proper WebPage subtype.
+const PAGE_TYPE_BY_SLUG: Record<string, string> = {
+  about: "AboutPage",
+  contact: "ContactPage",
+  "privacy-policy": "WebPage",
+  terms: "WebPage",
+};
+
 export function JsonLd({ page }: JsonLdProps) {
   const schemas: object[] = [];
 
   // 1. Organization schema on Homepages
-  if (page.slug === "" || page.slug === "es") {
+  const HOME_LANGS: Record<string, string> = { "": "en", es: "es", pt: "pt", de: "de" };
+  if (page.slug in HOME_LANGS) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://sizerule.com/#organization",
       name: "SizeRule",
       url: "https://sizerule.com",
       logo: "https://sizerule.com/logo.svg",
       description:
         "Free unit converters, standard room dimension guides, and space planning calculators.",
-      sameAs: [],
+    });
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "SizeRule",
+      url: page.canonicalUrl,
+      inLanguage: HOME_LANGS[page.slug],
+      publisher: { "@id": "https://sizerule.com/#organization" },
     });
   }
 
@@ -84,6 +115,15 @@ export function JsonLd({ page }: JsonLdProps) {
         priceCurrency: "USD",
       },
     });
+  } else if (PAGE_TYPE_BY_SLUG[page.slug]) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": PAGE_TYPE_BY_SLUG[page.slug],
+      name: page.h1,
+      description: page.metaDescription,
+      url: page.canonicalUrl,
+      publisher: SIZERULE_ORG,
+    });
   } else {
     schemas.push({
       "@context": "https://schema.org",
@@ -91,15 +131,10 @@ export function JsonLd({ page }: JsonLdProps) {
       headline: page.h1,
       description: page.metaDescription,
       url: page.canonicalUrl,
-      publisher: {
-        "@type": "Organization",
-        name: "SizeRule",
-        url: "https://sizerule.com",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://sizerule.com/logo.svg",
-        },
-      },
+      datePublished: CONTENT_PUBLISHED,
+      dateModified: CONTENT_LAST_REVIEWED,
+      author: SIZERULE_ORG,
+      publisher: SIZERULE_ORG,
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": page.canonicalUrl,

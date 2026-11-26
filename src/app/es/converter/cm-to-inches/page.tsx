@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FAQSection } from "@/components/FAQSection";
 import { RelatedTools } from "@/components/RelatedTools";
 import { CmToInchesCalculator } from "@/components/converters/CmToInchesCalculator";
+import { CmBenchmarkCards } from "@/components/converters/CmBenchmarkCards";
 
 const page = getPageData("es-cm-to-inches");
 
@@ -47,6 +48,8 @@ const MEDIDAS_FRECUENTES = [
   { cm: 30, inExact: "11.8110″", inFrac: "11 3/4″", nota: "Regla escolar de 30 cm (~1 pie)" },
   { cm: 50, inExact: "19.6850″", inFrac: "19 5/8″", nota: "Profundidad de mueble bajo" },
   { cm: 100, inExact: "39.3701″", inFrac: "39 3/8″", nota: "1 metro completo en pulgadas" },
+  { cm: 120, inExact: "47.2441″", inFrac: "47 1/4″", nota: "120 cm a pulgadas: Ancho de escritorio estándar (~4 pies)" },
+  { cm: 150, inExact: "59.0551″", inFrac: "59 1/16″", nota: "¿Cuántas pulgadas son 150 cm?: Bañera o mesa (~5 pies)" },
 ];
 
 export default function SpanishCmToInchesPage() {
@@ -71,6 +74,75 @@ export default function SpanishCmToInchesPage() {
       {/* Interactive Calculator */}
       <section className="mb-12">
         <CmToInchesCalculator locale="es" />
+      </section>
+
+      {/* Featured Box: 150 cm y 120 cm a Pulgadas */}
+      <section className="mb-12">
+        <div className="rounded-2xl border-2 border-blue-500/30 bg-gradient-to-br from-blue-50/80 via-white to-indigo-50/50 p-6 sm:p-7 shadow-xs">
+          <div className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-bold text-white mb-3 shadow-2xs">
+            <span>★ Consultas Frecuentes Destacadas</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-2">
+            ¿Cuántas pulgadas son 150 cm? y 120 cm a Pulgadas
+          </h2>
+          <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+            Respuestas directas y exactas a las conversiones más buscadas en carpintería, reformas y diseño de interiores:
+          </p>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {/* 150 cm box */}
+            <div className="rounded-xl border border-blue-200 bg-white p-5 shadow-xs flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold text-blue-700 uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+                  ¿Cuántas pulgadas son 150 cm?
+                </span>
+                <h3 className="text-lg font-bold text-slate-900 mt-2 mb-1">
+                  150 cm = 59,06 Pulgadas
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+                  <strong>150 centímetros son exactamente 59,0551 pulgadas</strong> (aproximadamente <strong>59 y 1/16 pulgadas</strong> o <strong>4 pies y 11,06 pulgadas</strong>).
+                </p>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3 font-mono text-xs text-slate-800 space-y-1 border border-slate-200">
+                <div>Operación: 150 ÷ 2,54 = <strong>59,0551 in</strong></div>
+                <div>Equivalente en pies: <strong>4′ 11,06″ (~5 pies)</strong></div>
+                <div className="text-2xs text-slate-500 font-sans pt-1 border-t border-slate-200">
+                  Medida habitual en bañeras residenciales de 1,50 m, cómodas y mesas de comedor.
+                </div>
+              </div>
+            </div>
+
+            {/* 120 cm box */}
+            <div className="rounded-xl border border-indigo-200 bg-white p-5 shadow-xs flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">
+                  120 cm a pulgadas
+                </span>
+                <h3 className="text-lg font-bold text-slate-900 mt-2 mb-1">
+                  120 cm = 47,24 Pulgadas
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+                  <strong>120 centímetros a pulgadas son 47,2441 pulgadas</strong> (aproximadamente <strong>47 y 1/4 pulgadas</strong> o <strong>3 pies y 11,24 pulgadas</strong> — casi 4 pies).
+                </p>
+              </div>
+              <div className="rounded-lg bg-slate-50 p-3 font-mono text-xs text-slate-800 space-y-1 border border-slate-200">
+                <div>Operación: 120 ÷ 2,54 = <strong>47,2441 in</strong></div>
+                <div>Equivalente en pies: <strong>3′ 11,24″ (~4 pies)</strong></div>
+                <div className="text-2xs text-slate-500 font-sans pt-1 border-t border-slate-200">
+                  Ancho estándar mundial para escritorios de estudio, mesas de oficina y espejos de tocador.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Benchmark Cards */}
+      <section className="mb-12">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-4">
+          Valores Frecuentes de Centímetros a Pulgadas
+        </h2>
+        <CmBenchmarkCards locale="es" />
       </section>
 
       {/* Quick Reference Table */}
